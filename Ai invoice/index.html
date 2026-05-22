@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="google-adsense-account" content="ca-pub-6860998476792462">
+
+<title>Free Invoice Generator | Create Professional PDF Invoices Online</title>
+
+<meta name="description" content="Free professional invoice generator for freelancers, startups, agencies, and businesses. Create and download PDF invoices instantly.">
+<meta name="keywords" content="invoice generator, free invoice maker, PDF invoice, GST invoice, online billing tool">
+<meta name="author" content="Anusha">
+
+<meta property="og:title" content="Free Invoice Generator">
+<meta property="og:description" content="Create professional invoices online instantly.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Invoice Generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any"
+}
+</script>
+
+<style>
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --border: #e5e7eb;
+  --shadow: 0 10px 30px rgba(0,0,0,0.06);
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1400px, 92%);
+  margin: auto;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.hero {
+  padding: 70px 0 40px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 800px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 40px 0 60px;
+}
+
+.feature-card {
+  background: white;
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-secondary {
+  background: #111827;
+  color: white;
+}
+
+.line-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.remove-btn {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.preview {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  position: sticky;
+  top: 100px;
+}
+
+.invoice-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.invoice-title {
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.invoice-section {
+  margin-bottom: 24px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.total-box {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.total-box h2 {
+  color: var(--primary);
+}
+
+.blog-section,
+.faq-section,
+.about-section,
+.contact-section {
+  margin: 60px 0;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.blog-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.faq-item {
+  background: white;
+  padding: 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+footer {
+  background: #111827;
+  color: white;
+  margin-top: 80px;
+  padding: 50px 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+@media(max-width: 1000px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    position: static;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media(max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .line-item {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-top {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">InvoicePro</div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#blog">Blog</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Create Professional Invoices Online</h1>
+
+    <p>
+      Free invoice generator for freelancers, startups, agencies, and businesses.
+      Create modern invoices instantly and download them as PDF.
+    </p>
+  </div>
+</section>
+
+<section class="container features" id="features">
+  <div class="feature-card">
+    <h3>PDF Download</h3>
+    <p>Export invoices instantly as professional PDF files.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>Responsive Design</h3>
+    <p>Works perfectly on mobile, tablet, and desktop devices.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>Tax Calculation</h3>
+    <p>Automatic subtotal, tax, and total calculations.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>Fast & Free</h3>
+    <p>No signup required. Generate invoices instantly.</p>
+  </div>
+</section>
+
+<section class="container app-layout">
+
+  <div>
+
+    <div class="card">
+      <h2>Business Information</h2>
+
+      <div class="form-group">
+        <label>Company Name</label>
+        <input type="text" id="companyName" value="Acme Studio" aria-label="Company Name">
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <textarea id="companyAddress">123 Design Street</textarea>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="companyEmail" value="billing@company.com">
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="companyPhone" value="+91 9876543210">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Client Information</h2>
+
+      <div class="form-group">
+        <label>Client Name</label>
+        <input type="text" id="clientName" value="Horizon Technologies">
+      </div>
+
+      <div class="form-group">
+        <label>Client Address</label>
+        <textarea id="clientAddress">New York, USA</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Invoice Details</h2>
+
+      <div class="row">
+        <div class="form-group">
+          <label>Invoice Number</label>
+          <input type="text" id="invoiceNumber">
+        </div>
+
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="currency">
+            <option value="$">USD ($)</option>
+            <option value="₹">INR (₹)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>Invoice Date</label>
+          <input type="date" id="invoiceDate">
+        </div>
+
+        <div class="form-group">
+          <label>Tax Rate (%)</label>
+          <input type="number" id="taxRate" value="10">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Line Items</h2>
+
+      <div id="itemsContainer"></div>
+
+      <button class="btn btn-primary" onclick="addItem()">
+        Add Item
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Notes</h2>
+
+      <textarea id="notes">Thank you for your business.</textarea>
+    </div>
+
+    <div class="card">
+      <button class="btn btn-primary" onclick="downloadPDF()">
+        Download PDF
+      </button>
+
+      <button class="btn btn-secondary" onclick="window.print()">
+        Print Invoice
+      </button>
+    </div>
+
+  </div>
+
+  <div>
+    <div class="preview" id="invoicePreview"></div>
+  </div>
+
+</section>
+
+<section class="container about-section">
+  <h2>About InvoicePro</h2>
+
+  <p>
+    InvoicePro is a free invoice generator designed for freelancers,
+    startups, agencies, consultants, and small businesses.
+    Create professional invoices online instantly without registration.
+  </p>
+</section>
+
+<section class="container blog-section" id="blog">
+  <h2>Invoice & Freelancing Guides</h2>
+
+  <div class="blog-grid">
+
+    <div class="blog-card">
+      <h3>How to Create Professional Invoices</h3>
+      <p>
+        Learn how freelancers and businesses create modern invoices.
+      </p>
+    </div>
+
+    <div class="blog-card">
+      <h3>GST Invoice Guide for India</h3>
+      <p>
+        Understand GST invoice structure and tax calculation.
+      </p>
+    </div>
+
+    <div class="blog-card">
+      <h3>Best Billing Practices</h3>
+      <p>
+        Improve payment collection and invoice management.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container faq-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Is this invoice generator free?</h3>
+    <p>Yes. It is completely free to use.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I download invoices as PDF?</h3>
+    <p>Yes. You can instantly export invoices as PDF files.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does it support tax calculation?</h3>
+    <p>Yes. Tax totals are calculated automatically.</p>
+  </div>
+</section>
+
+<section class="container contact-section" id="contact">
+  <h2>Contact</h2>
+
+  <p>Email: support@invoicepro.com</p>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Contact</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <p>
+      © 2026 InvoicePro. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+let items = [
+  {
+    desc: 'Website Design',
+    qty: 1,
+    price: 2000
+  }
+];
+
+function generateInvoiceNumber() {
+  return 'INV-' + Math.floor(Math.random() * 100000);
+}
+
+function addItem() {
+  items.push({
+    desc: '',
+    qty: 1,
+    price: 0
+  });
+
+  renderItems();
+  updatePreview();
+}
+
+function removeItem(index) {
+  items.splice(index, 1);
+  renderItems();
+  updatePreview();
+}
+
+function renderItems() {
+  const container = document.getElementById('itemsContainer');
+
+  container.innerHTML = '';
+
+  items.forEach((item, index) => {
+
+    const row = document.createElement('div');
+    row.className = 'line-item';
+
+    row.innerHTML = `
+      <input type="text" placeholder="Description" value="${item.desc}"
+      onchange="items[${index}].desc=this.value;updatePreview()">
+
+      <input type="number" placeholder="Qty" value="${item.qty}"
+      onchange="items[${index}].qty=parseFloat(this.value)||0;updatePreview()">
+
+      <input type="number" placeholder="Price" value="${item.price}"
+      onchange="items[${index}].price=parseFloat(this.value)||0;updatePreview()">
+
+      <button class="remove-btn" onclick="removeItem(${index})">X</button>
+    `;
+
+    container.appendChild(row);
+  });
+}
+
+function currencySymbol() {
+  return document.getElementById('currency').value;
+}
+
+function formatCurrency(amount) {
+  return currencySymbol() + amount.toFixed(2);
+}
+
+function updatePreview() {
+
+  const companyName = document.getElementById('companyName').value;
+  const companyAddress = document.getElementById('companyAddress').value;
+  const companyEmail = document.getElementById('companyEmail').value;
+  const companyPhone = document.getElementById('companyPhone').value;
+
+  const clientName = document.getElementById('clientName').value;
+  const clientAddress = document.getElementById('clientAddress').value;
+
+  const invoiceNumber = document.getElementById('invoiceNumber').value;
+  const invoiceDate = document.getElementById('invoiceDate').value;
+  const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+  const notes = document.getElementById('notes').value;
+
+  let subtotal = 0;
+
+  items.forEach(item => {
+    subtotal += item.qty * item.price;
+  });
+
+  const tax = subtotal * (taxRate / 100);
+  const total = subtotal + tax;
+
+  const preview = document.getElementById('invoicePreview');
+
+  preview.innerHTML = `
+
+    <div class="invoice-top">
+
+      <div>
+        <h2>${companyName}</h2>
+        <p>${companyAddress}</p>
+        <p>${companyEmail}</p>
+        <p>${companyPhone}</p>
+      </div>
+
+      <div>
+        <div class="invoice-title">INVOICE</div>
+        <p><strong>Invoice #:</strong> ${invoiceNumber}</p>
+        <p><strong>Date:</strong> ${invoiceDate}</p>
+      </div>
+
+    </div>
+
+    <div class="invoice-section">
+      <h3>Bill To</h3>
+      <p><strong>${clientName}</strong></p>
+      <p>${clientAddress}</p>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        ${items.map(item => `
+          <tr>
+            <td>${item.desc}</td>
+            <td>${item.qty}</td>
+            <td>${formatCurrency(item.price)}</td>
+            <td>${formatCurrency(item.qty * item.price)}</td>
+          </tr>
+        `).join('')}
+
+      </tbody>
+    </table>
+
+    <div class="total-box">
+      <p>Subtotal: ${formatCurrency(subtotal)}</p>
+      <p>Tax (${taxRate}%): ${formatCurrency(tax)}</p>
+      <h2>Total: ${formatCurrency(total)}</h2>
+    </div>
+
+    <div class="invoice-section">
+      <h3>Notes</h3>
+      <p>${notes}</p>
+    </div>
+
+  `;
+
+  const saveData = {
+    companyName,
+    companyAddress,
+    companyEmail,
+    companyPhone,
+    clientName,
+    clientAddress,
+    invoiceNumber,
+    invoiceDate,
+    taxRate,
+    notes,
+    items
+  };
+
+  localStorage.setItem('invoiceData', JSON.stringify(saveData));
+}
+
+function downloadPDF() {
+  const element = document.getElementById('invoicePreview');
+
+  html2pdf().from(element).save();
+}
+
+function loadSavedData() {
+
+  const data = JSON.parse(localStorage.getItem('invoiceData'));
+
+  if (!data) return;
+
+  document.getElementById('companyName').value = data.companyName || '';
+  document.getElementById('companyAddress').value = data.companyAddress || '';
+  document.getElementById('companyEmail').value = data.companyEmail || '';
+  document.getElementById('companyPhone').value = data.companyPhone || '';
+
+  document.getElementById('clientName').value = data.clientName || '';
+  document.getElementById('clientAddress').value = data.clientAddress || '';
+
+  document.getElementById('invoiceNumber').value = data.invoiceNumber || '';
+  document.getElementById('invoiceDate').value = data.invoiceDate || '';
+
+  document.getElementById('taxRate').value = data.taxRate || 0;
+  document.getElementById('notes').value = data.notes || '';
+
+  items = data.items || items;
+}
+
+const inputs = document.querySelectorAll('input, textarea, select');
+
+inputs.forEach(input => {
+  input.addEventListener('input', updatePreview);
+});
+
+if (!localStorage.getItem('invoiceData')) {
+  document.getElementById('invoiceNumber').value = generateInvoiceNumber();
+
+  const today = new Date();
+  document.getElementById('invoiceDate').value = today.toISOString().split('T')[0];
+}
+
+loadSavedData();
+renderItems();
+updatePreview();
+</script>
+
+</body>
+</html>
+```
+
